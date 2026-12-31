@@ -17,6 +17,16 @@ namespace BoardFormsApp.Models
         public DateTime PostDate { get; set; }
     }
 
+    public class PostSearchModel
+    {
+        // 추후 해당 필드들을 PostListViewModel 로부터 옮기기
+        public int CurPage { get; set; } = 1;
+        public int CntPerPage { get; set; } = 20;
+
+        public string Writer { get; set; } = "";
+        public string Content { get; set; } = "";
+    }
+
     public class PostListViewModel
     {
         public List<PostModel> Posts { get; set; } = new List<PostModel>();

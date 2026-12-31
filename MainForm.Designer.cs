@@ -38,10 +38,11 @@
             this.button_write_post = new System.Windows.Forms.Button();
             this.panel_posts = new System.Windows.Forms.Panel();
             this.button_page_first = new System.Windows.Forms.Button();
-            this.button_page_final = new System.Windows.Forms.Button();
+            this.button_page_last = new System.Windows.Forms.Button();
             this.panel_pagebtns = new System.Windows.Forms.Panel();
             this.button_page_prev = new System.Windows.Forms.Button();
             this.button_page_next = new System.Windows.Forms.Button();
+            this.label_post_cnt = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // textBox_search_writer
@@ -125,7 +126,7 @@
             this.panel_posts.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel_posts.Location = new System.Drawing.Point(187, 90);
             this.panel_posts.Name = "panel_posts";
-            this.panel_posts.Size = new System.Drawing.Size(599, 548);
+            this.panel_posts.Size = new System.Drawing.Size(600, 550);
             this.panel_posts.TabIndex = 15;
             // 
             // button_page_first
@@ -139,16 +140,16 @@
             this.button_page_first.UseVisualStyleBackColor = true;
             this.button_page_first.Click += new System.EventHandler(this.button_page_Click);
             // 
-            // button_page_final
+            // button_page_last
             // 
-            this.button_page_final.Location = new System.Drawing.Point(730, 644);
-            this.button_page_final.Name = "button_page_final";
-            this.button_page_final.Size = new System.Drawing.Size(56, 23);
-            this.button_page_final.TabIndex = 17;
-            this.button_page_final.Tag = "final";
-            this.button_page_final.Text = "마지막";
-            this.button_page_final.UseVisualStyleBackColor = true;
-            this.button_page_final.Click += new System.EventHandler(this.button_page_Click);
+            this.button_page_last.Location = new System.Drawing.Point(730, 644);
+            this.button_page_last.Name = "button_page_last";
+            this.button_page_last.Size = new System.Drawing.Size(56, 23);
+            this.button_page_last.TabIndex = 17;
+            this.button_page_last.Tag = "last";
+            this.button_page_last.Text = "마지막";
+            this.button_page_last.UseVisualStyleBackColor = true;
+            this.button_page_last.Click += new System.EventHandler(this.button_page_Click);
             // 
             // panel_pagebtns
             // 
@@ -179,15 +180,25 @@
             this.button_page_next.UseVisualStyleBackColor = true;
             this.button_page_next.Click += new System.EventHandler(this.button_page_Click);
             // 
+            // label_post_cnt
+            // 
+            this.label_post_cnt.AutoSize = true;
+            this.label_post_cnt.Location = new System.Drawing.Point(267, 63);
+            this.label_post_cnt.Name = "label_post_cnt";
+            this.label_post_cnt.Size = new System.Drawing.Size(39, 12);
+            this.label_post_cnt.TabIndex = 21;
+            this.label_post_cnt.Text = "총 0건";
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(809, 697);
+            this.Controls.Add(this.label_post_cnt);
             this.Controls.Add(this.button_page_next);
             this.Controls.Add(this.button_page_prev);
             this.Controls.Add(this.panel_pagebtns);
-            this.Controls.Add(this.button_page_final);
+            this.Controls.Add(this.button_page_last);
             this.Controls.Add(this.button_page_first);
             this.Controls.Add(this.panel_posts);
             this.Controls.Add(this.button_write_post);
@@ -216,10 +227,11 @@
         private System.Windows.Forms.Button button_write_post;
         private System.Windows.Forms.Panel panel_posts;
         private System.Windows.Forms.Button button_page_first;
-        private System.Windows.Forms.Button button_page_final;
+        private System.Windows.Forms.Button button_page_last;
         private System.Windows.Forms.Panel panel_pagebtns;
         private System.Windows.Forms.Button button_page_prev;
         private System.Windows.Forms.Button button_page_next;
+        private System.Windows.Forms.Label label_post_cnt;
     }
 }
 

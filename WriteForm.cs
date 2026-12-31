@@ -30,7 +30,7 @@ namespace BoardFormsApp
             if (string.IsNullOrWhiteSpace(textBox_content.Text))
             {
                 MessageBox.Show("내용을 입력해주세요.");
-                textBox_writer.Focus();
+                textBox_content.Focus();
                 return;
             }
             try
