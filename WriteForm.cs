@@ -4,6 +4,8 @@ using System.Windows.Forms;
 using BoardFormsApp.Data;
 using BoardFormsApp.Models;
 
+using Microsoft.Data.SqlClient;
+
 namespace BoardFormsApp
 {
     public partial class WriteForm : Form
@@ -22,24 +24,24 @@ namespace BoardFormsApp
             if (string.IsNullOrWhiteSpace(textBox_writer.Text))
             {
                 MessageBox.Show("작성자를 입력해주세요.");
-                textBox_writer.Foucs();
+                textBox_writer.Focus();
                 return;
             }
             if (string.IsNullOrWhiteSpace(textBox_content.Text))
             {
                 MessageBox.Show("내용을 입력해주세요.");
-                textBox_writer.Foucs();
+                textBox_writer.Focus();
                 return;
             }
             try
             {
-                postSubmitModel = {
-                    Writer: textBox_writer.Text, 
-                    Content: textBox_content.Text
-                }
+                PostSubmitModel postSubmitModel = new PostSubmitModel();
+                postSubmitModel.Writer = textBox_writer.Text;
+                postSubmitModel.Content = textBox_content.Text;
+
                 postRepository.InsertPost(postSubmitModel);
                 MessageBox.Show("게시글이 등록되었습니다.");
-                this.Close();
+                this.DialogResult = DialogResult.OK;
             }
             catch (SqlException ex)
             {

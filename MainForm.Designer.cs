@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.dataGridView_posts = new System.Windows.Forms.DataGridView();
             this.textBox_search_writer = new System.Windows.Forms.TextBox();
             this.label_header_search = new System.Windows.Forms.Label();
             this.label_search_writer = new System.Windows.Forms.Label();
@@ -37,31 +36,13 @@
             this.button_search = new System.Windows.Forms.Button();
             this.label_posts = new System.Windows.Forms.Label();
             this.button_write_post = new System.Windows.Forms.Button();
-            this.PostId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.PostDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.PostWriter = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.PostContent = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView_posts)).BeginInit();
+            this.panel_posts = new System.Windows.Forms.Panel();
+            this.button_page_first = new System.Windows.Forms.Button();
+            this.button_page_final = new System.Windows.Forms.Button();
+            this.panel_pagebtns = new System.Windows.Forms.Panel();
+            this.button_page_prev = new System.Windows.Forms.Button();
+            this.button_page_next = new System.Windows.Forms.Button();
             this.SuspendLayout();
-            // 
-            // dataGridView_posts
-            // 
-            this.dataGridView_posts.AllowUserToAddRows = false;
-            this.dataGridView_posts.AllowUserToDeleteRows = false;
-            this.dataGridView_posts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView_posts.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.PostId,
-            this.PostDate,
-            this.PostWriter,
-            this.PostContent});
-            this.dataGridView_posts.Location = new System.Drawing.Point(187, 96);
-            this.dataGridView_posts.MultiSelect = false;
-            this.dataGridView_posts.Name = "dataGridView_posts";
-            this.dataGridView_posts.ReadOnly = true;
-            this.dataGridView_posts.RowTemplate.Height = 23;
-            this.dataGridView_posts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridView_posts.Size = new System.Drawing.Size(762, 306);
-            this.dataGridView_posts.TabIndex = 0;
             // 
             // textBox_search_writer
             // 
@@ -129,7 +110,7 @@
             // 
             // button_write_post
             // 
-            this.button_write_post.Location = new System.Drawing.Point(880, 67);
+            this.button_write_post.Location = new System.Drawing.Point(717, 58);
             this.button_write_post.Name = "button_write_post";
             this.button_write_post.Size = new System.Drawing.Size(69, 23);
             this.button_write_post.TabIndex = 8;
@@ -137,47 +118,78 @@
             this.button_write_post.UseVisualStyleBackColor = true;
             this.button_write_post.Click += new System.EventHandler(this.button_write_post_Click);
             // 
-            // PostId
+            // panel_posts
             // 
-            this.PostId.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.ColumnHeader;
-            this.PostId.DataPropertyName = "PostId";
-            this.PostId.HeaderText = "글 번호";
-            this.PostId.Name = "PostId";
-            this.PostId.ReadOnly = true;
-            this.PostId.Width = 70;
+            this.panel_posts.AutoScroll = true;
+            this.panel_posts.BackColor = System.Drawing.Color.White;
+            this.panel_posts.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel_posts.Location = new System.Drawing.Point(187, 90);
+            this.panel_posts.Name = "panel_posts";
+            this.panel_posts.Size = new System.Drawing.Size(599, 548);
+            this.panel_posts.TabIndex = 15;
             // 
-            // PostDate
+            // button_page_first
             // 
-            this.PostDate.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.ColumnHeader;
-            this.PostDate.DataPropertyName = "PostDate";
-            this.PostDate.HeaderText = "작성일자";
-            this.PostDate.Name = "PostDate";
-            this.PostDate.ReadOnly = true;
-            this.PostDate.Width = 78;
+            this.button_page_first.Location = new System.Drawing.Point(187, 644);
+            this.button_page_first.Name = "button_page_first";
+            this.button_page_first.Size = new System.Drawing.Size(56, 23);
+            this.button_page_first.TabIndex = 16;
+            this.button_page_first.Tag = "first";
+            this.button_page_first.Text = "처음";
+            this.button_page_first.UseVisualStyleBackColor = true;
+            this.button_page_first.Click += new System.EventHandler(this.button_page_Click);
             // 
-            // PostWriter
+            // button_page_final
             // 
-            this.PostWriter.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.ColumnHeader;
-            this.PostWriter.DataPropertyName = "PostWriter";
-            this.PostWriter.HeaderText = "작성자";
-            this.PostWriter.Name = "PostWriter";
-            this.PostWriter.ReadOnly = true;
-            this.PostWriter.Width = 66;
+            this.button_page_final.Location = new System.Drawing.Point(730, 644);
+            this.button_page_final.Name = "button_page_final";
+            this.button_page_final.Size = new System.Drawing.Size(56, 23);
+            this.button_page_final.TabIndex = 17;
+            this.button_page_final.Tag = "final";
+            this.button_page_final.Text = "마지막";
+            this.button_page_final.UseVisualStyleBackColor = true;
+            this.button_page_final.Click += new System.EventHandler(this.button_page_Click);
             // 
-            // PostContent
+            // panel_pagebtns
             // 
-            this.PostContent.DataPropertyName = "PostContent";
-            this.PostContent.HeaderText = "본문";
-            this.PostContent.MinimumWidth = 100;
-            this.PostContent.Name = "PostContent";
-            this.PostContent.ReadOnly = true;
-            this.PostContent.Width = 500;
+            this.panel_pagebtns.Location = new System.Drawing.Point(311, 644);
+            this.panel_pagebtns.Name = "panel_pagebtns";
+            this.panel_pagebtns.Size = new System.Drawing.Size(351, 23);
+            this.panel_pagebtns.TabIndex = 18;
+            // 
+            // button_page_prev
+            // 
+            this.button_page_prev.Location = new System.Drawing.Point(249, 644);
+            this.button_page_prev.Name = "button_page_prev";
+            this.button_page_prev.Size = new System.Drawing.Size(56, 23);
+            this.button_page_prev.TabIndex = 19;
+            this.button_page_prev.Tag = "prev";
+            this.button_page_prev.Text = "이전";
+            this.button_page_prev.UseVisualStyleBackColor = true;
+            this.button_page_prev.Click += new System.EventHandler(this.button_page_Click);
+            // 
+            // button_page_next
+            // 
+            this.button_page_next.Location = new System.Drawing.Point(668, 644);
+            this.button_page_next.Name = "button_page_next";
+            this.button_page_next.Size = new System.Drawing.Size(56, 23);
+            this.button_page_next.TabIndex = 20;
+            this.button_page_next.Tag = "next";
+            this.button_page_next.Text = "다음";
+            this.button_page_next.UseVisualStyleBackColor = true;
+            this.button_page_next.Click += new System.EventHandler(this.button_page_Click);
             // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(986, 450);
+            this.ClientSize = new System.Drawing.Size(809, 697);
+            this.Controls.Add(this.button_page_next);
+            this.Controls.Add(this.button_page_prev);
+            this.Controls.Add(this.panel_pagebtns);
+            this.Controls.Add(this.button_page_final);
+            this.Controls.Add(this.button_page_first);
+            this.Controls.Add(this.panel_posts);
             this.Controls.Add(this.button_write_post);
             this.Controls.Add(this.label_posts);
             this.Controls.Add(this.button_search);
@@ -186,18 +198,14 @@
             this.Controls.Add(this.label_search_writer);
             this.Controls.Add(this.label_header_search);
             this.Controls.Add(this.textBox_search_writer);
-            this.Controls.Add(this.dataGridView_posts);
             this.Name = "MainForm";
             this.Text = "게시판";
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView_posts)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
-
-        private System.Windows.Forms.DataGridView dataGridView_posts;
         private System.Windows.Forms.TextBox textBox_search_writer;
         private System.Windows.Forms.Label label_header_search;
         private System.Windows.Forms.Label label_search_writer;
@@ -206,10 +214,12 @@
         private System.Windows.Forms.Button button_search;
         private System.Windows.Forms.Label label_posts;
         private System.Windows.Forms.Button button_write_post;
-        private System.Windows.Forms.DataGridViewTextBoxColumn PostId;
-        private System.Windows.Forms.DataGridViewTextBoxColumn PostDate;
-        private System.Windows.Forms.DataGridViewTextBoxColumn PostWriter;
-        private System.Windows.Forms.DataGridViewTextBoxColumn PostContent;
+        private System.Windows.Forms.Panel panel_posts;
+        private System.Windows.Forms.Button button_page_first;
+        private System.Windows.Forms.Button button_page_final;
+        private System.Windows.Forms.Panel panel_pagebtns;
+        private System.Windows.Forms.Button button_page_prev;
+        private System.Windows.Forms.Button button_page_next;
     }
 }
 

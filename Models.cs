@@ -19,11 +19,12 @@ namespace BoardFormsApp.Models
 
     public class PostListViewModel
     {
-        public List<PostModel> Posts { get; set; }
+        public List<PostModel> Posts { get; set; } = new List<PostModel>();
 
-        //public int PageCnt { get; set; }
-        //public int CurPage { get; set; }
-        //public int CntPerPage { get; set; }
+        public int PageCnt { get; set; } = 0;
+        public int PostCnt { get; set; } = 0;
+        public int CurPage { get; set; } = 1;
+        public int CntPerPage { get; set; } = 20;
 
         public string Writer { get; set; } = "";
         public string Content { get; set; } = "";
