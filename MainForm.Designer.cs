@@ -39,28 +39,34 @@
             this.button_write_post = new System.Windows.Forms.Button();
             this.PostId = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.PostDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.UserName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.PostWriter = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.PostContent = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView_posts)).BeginInit();
             this.SuspendLayout();
             // 
             // dataGridView_posts
             // 
+            this.dataGridView_posts.AllowUserToAddRows = false;
+            this.dataGridView_posts.AllowUserToDeleteRows = false;
             this.dataGridView_posts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView_posts.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.PostId,
             this.PostDate,
-            this.UserName,
+            this.PostWriter,
             this.PostContent});
             this.dataGridView_posts.Location = new System.Drawing.Point(187, 96);
+            this.dataGridView_posts.MultiSelect = false;
             this.dataGridView_posts.Name = "dataGridView_posts";
+            this.dataGridView_posts.ReadOnly = true;
             this.dataGridView_posts.RowTemplate.Height = 23;
+            this.dataGridView_posts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dataGridView_posts.Size = new System.Drawing.Size(762, 306);
             this.dataGridView_posts.TabIndex = 0;
             // 
             // textBox_search_writer
             // 
             this.textBox_search_writer.Location = new System.Drawing.Point(22, 114);
+            this.textBox_search_writer.MaxLength = 30;
             this.textBox_search_writer.Name = "textBox_search_writer";
             this.textBox_search_writer.Size = new System.Drawing.Size(100, 21);
             this.textBox_search_writer.TabIndex = 1;
@@ -96,6 +102,7 @@
             // textBox_search_content
             // 
             this.textBox_search_content.Location = new System.Drawing.Point(22, 166);
+            this.textBox_search_content.MaxLength = 100;
             this.textBox_search_content.Name = "textBox_search_content";
             this.textBox_search_content.Size = new System.Drawing.Size(100, 21);
             this.textBox_search_content.TabIndex = 4;
@@ -136,6 +143,7 @@
             this.PostId.DataPropertyName = "PostId";
             this.PostId.HeaderText = "글 번호";
             this.PostId.Name = "PostId";
+            this.PostId.ReadOnly = true;
             this.PostId.Width = 70;
             // 
             // PostDate
@@ -144,15 +152,17 @@
             this.PostDate.DataPropertyName = "PostDate";
             this.PostDate.HeaderText = "작성일자";
             this.PostDate.Name = "PostDate";
+            this.PostDate.ReadOnly = true;
             this.PostDate.Width = 78;
             // 
-            // UserName
+            // PostWriter
             // 
-            this.UserName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.ColumnHeader;
-            this.UserName.DataPropertyName = "PostWriter";
-            this.UserName.HeaderText = "작성자";
-            this.UserName.Name = "UserName";
-            this.UserName.Width = 66;
+            this.PostWriter.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.ColumnHeader;
+            this.PostWriter.DataPropertyName = "PostWriter";
+            this.PostWriter.HeaderText = "작성자";
+            this.PostWriter.Name = "PostWriter";
+            this.PostWriter.ReadOnly = true;
+            this.PostWriter.Width = 66;
             // 
             // PostContent
             // 
@@ -160,6 +170,7 @@
             this.PostContent.HeaderText = "본문";
             this.PostContent.MinimumWidth = 100;
             this.PostContent.Name = "PostContent";
+            this.PostContent.ReadOnly = true;
             this.PostContent.Width = 500;
             // 
             // MainForm
@@ -197,7 +208,7 @@
         private System.Windows.Forms.Button button_write_post;
         private System.Windows.Forms.DataGridViewTextBoxColumn PostId;
         private System.Windows.Forms.DataGridViewTextBoxColumn PostDate;
-        private System.Windows.Forms.DataGridViewTextBoxColumn UserName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn PostWriter;
         private System.Windows.Forms.DataGridViewTextBoxColumn PostContent;
     }
 }

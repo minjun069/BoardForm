@@ -1,12 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 using BoardFormsApp.Data;
@@ -16,21 +8,21 @@ namespace BoardFormsApp
 {
     public partial class MainForm : Form
     {
-        DataController dataController;
+        PostRepository postRepository;
         PostListViewModel postListViewModel;
 
         public MainForm()
         {
             InitializeComponent();
-            dataController = new DataController();
+            postRepository = new PostRepository();
             postListViewModel = new PostListViewModel();
-            RefreshData(this, EventArgs.Empty);
+            RefreshData();
         }
 
-        private void RefreshData(object sender, EventArgs e) // 매개변수 꼭 필요한가? 
+        private void RefreshData()
         {
             postListViewModel = new PostListViewModel();
-            postListViewModel = dataController.LoadPosts(postListViewModel);
+            postListViewModel.Posts = dataController.LoadPosts(postListViewModel);
 
             dataGridView_posts.DataSource = postListViewModel.Posts;
         }
@@ -38,23 +30,26 @@ namespace BoardFormsApp
 
         private void button_write_post_Click(object sender, EventArgs e)
         {
-            WriteForm writeForm = new WriteForm();
-            writeForm.ShowDialog();
-
-            RefreshData(sender, e);
+            using (WriteForm writeForm = new WriteForm())
+            {
+                if (writeForm.DialogResult == DialogResult.OK)
+                {
+                    RefreshData();
+                }
+            }
         }
 
         private void button_search_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(textBox_search_writer.Text) && string.IsNullOrWhiteSpace(textBox_search_content.Text))
             {
-                MessageBox.Show("검색어를 입력해주세요.");
+                RefreshData();
                 return;
             }
             postListViewModel = new PostListViewModel();
             postListViewModel.Writer = textBox_search_writer.Text;
             postListViewModel.Content = textBox_search_content.Text;
-            postListViewModel = dataController.LoadPosts(postListViewModel);
+            postListViewModel.Posts = dataController.LoadPosts(postListViewModel);
 
             dataGridView_posts.DataSource = postListViewModel.Posts;
         }

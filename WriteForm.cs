@@ -1,39 +1,43 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using BoardFormsApp.Models;
 
 using BoardFormsApp.Data;
-using Microsoft.Data.SqlClient;
+using BoardFormsApp.Models;
 
 namespace BoardFormsApp
 {
     public partial class WriteForm : Form
     {
-        private DataController dataController;
+        private PostRepository postRepository;
+        PostSubmitModel postSubmitModel;
 
         public WriteForm()
         {
             InitializeComponent();
-            dataController = new DataController();
+            postRepository = new PostRepository();
         }
 
         private void button_submit_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrWhiteSpace(textBox_writer.Text))
+            {
+                MessageBox.Show("작성자를 입력해주세요.");
+                textBox_writer.Foucs();
+                return;
+            }
             if (string.IsNullOrWhiteSpace(textBox_content.Text))
             {
                 MessageBox.Show("내용을 입력해주세요.");
+                textBox_writer.Foucs();
                 return;
             }
             try
             {
-                dataController.InsertPost(textBox_writer.Text, textBox_content.Text);
+                postSubmitModel = {
+                    Writer: textBox_writer.Text, 
+                    Content: textBox_content.Text
+                }
+                postRepository.InsertPost(postSubmitModel);
                 MessageBox.Show("게시글이 등록되었습니다.");
                 this.Close();
             }

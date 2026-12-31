@@ -5,8 +5,8 @@ namespace BoardFormsApp.Models
 {
     public class PostSubmitModel
     {
-        public string PostContent { get; set; }
-
+        public string Writer { get; set; }
+        public string Content { get; set; }
     }
 
     public class PostModel
@@ -19,7 +19,7 @@ namespace BoardFormsApp.Models
 
     public class PostListViewModel
     {
-        public List<PostModel> Posts { get; set; } = new List<PostModel>();
+        public List<PostModel> Posts { get; set; }
 
         //public int PageCnt { get; set; }
         //public int CurPage { get; set; }

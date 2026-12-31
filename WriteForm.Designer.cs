@@ -68,6 +68,7 @@
             // textBox_content
             // 
             this.textBox_content.Location = new System.Drawing.Point(30, 133);
+            this.textBox_content.MaxLength = 100;
             this.textBox_content.Multiline = true;
             this.textBox_content.Name = "textBox_content";
             this.textBox_content.Size = new System.Drawing.Size(252, 46);
@@ -85,6 +86,7 @@
             // textBox_writer
             // 
             this.textBox_writer.Location = new System.Drawing.Point(30, 84);
+            this.textBox_writer.MaxLength = 30;
             this.textBox_writer.Name = "textBox_writer";
             this.textBox_writer.Size = new System.Drawing.Size(73, 21);
             this.textBox_writer.TabIndex = 6;
